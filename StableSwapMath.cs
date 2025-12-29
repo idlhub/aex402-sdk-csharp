@@ -26,11 +26,17 @@ public static class StableSwapMath
     /// <returns>Invariant D, or null if Newton's method fails to converge</returns>
     public static BigInteger? CalcD(BigInteger x, BigInteger y, BigInteger amp)
     {
+        // Guard against division by zero
+        if (x.IsZero || y.IsZero) return BigInteger.Zero;
+
         var s = x + y;
         if (s.IsZero) return BigInteger.Zero;
 
         var d = s;
         var ann = amp * Four; // A * n^n where n=2
+
+        // Guard against zero amp
+        if (ann.IsZero) return null;
 
         for (int i = 0; i < Constants.NewtonIterations; i++)
         {
@@ -43,6 +49,7 @@ public static class StableSwapMath
             // d = (ann * s + d_p * 2) * d / ((ann - 1) * d + 3 * d_p)
             var num = (ann * s + dP * Two) * d;
             var denom = (ann - One) * d + dP * Three;
+            if (denom.IsZero) return null;
             d = num / denom;
 
             // Check convergence (within 1 unit)
@@ -63,7 +70,13 @@ public static class StableSwapMath
     /// <returns>New balance of output token, or null if fails to converge</returns>
     public static BigInteger? CalcY(BigInteger xNew, BigInteger d, BigInteger amp)
     {
+        // Guard against division by zero
+        if (xNew.IsZero) return null;
+
         var ann = amp * Four;
+
+        // Guard against zero amp
+        if (ann.IsZero) return null;
 
         // c = d^3 / (4 * x_new * ann)
         var c = d * d / (xNew * Two);
@@ -81,6 +94,7 @@ public static class StableSwapMath
             // y = (y^2 + c) / (2y + b - d)
             var num = y * y + c;
             var denom = y * Two + b - d;
+            if (denom.IsZero) return null;
             y = num / denom;
 
             // Check convergence
