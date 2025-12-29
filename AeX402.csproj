@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+    <RootNamespace>AeX402</RootNamespace>
+    <AssemblyName>AeX402</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>Aldrin Labs</Authors>
+    <Description>C# SDK for the AeX402 Solana AMM Program - Stable and Volatile Pool Support</Description>
+    <PackageTags>solana;amm;defi;stableswap;cryptocurrency</PackageTags>
+    <RepositoryUrl>https://github.com/aldrin-labs/ammasm</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Solnet.Wallet" Version="8.0.0" />
+    <PackageReference Include="Solnet.Rpc" Version="8.0.0" />
+    <PackageReference Include="Solnet.Programs" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
